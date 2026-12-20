@@ -1,4 +1,4 @@
-namespace core;
+namespace db_influx_core;
 
 import std;
 

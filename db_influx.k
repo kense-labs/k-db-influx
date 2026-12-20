@@ -1,7 +1,7 @@
 namespace db_influx;
 
 import std;
-import .internal.core;
+import .internal.db_influx_core;
 
 struct TsBucket {
     retention: i64 = 10,
@@ -28,7 +28,7 @@ fn write_points(db: TsBucket&, req_id: i64, now: i64, ts: const i64[:], vals: co
     }
     var sum: i64 = 0;
     for i in 0..count {
-        if !core::in_retention(ts[i], now, db.retention) {
+        if !db_influx_core::in_retention(ts[i], now, db.retention) {
             return WriteReply { ok: false, rc: 2, req_id: req_id, accepted: 0 };
         }
         sum += vals[i];
