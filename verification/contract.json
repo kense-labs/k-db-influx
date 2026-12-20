@@ -1,0 +1,8 @@
+{
+  "scope": "InfluxDB 时序点写入引擎，强制时间戳位于保留策略窗口 [now-retention, now] 内，超窗点整批拒绝并保留请求号。",
+  "domain": "当前时间 now=10、保留时长 2..4、点时间戳 5..12 共 48 组时序点写入。",
+  "mutant": [
+    "        if !core::in_retention(ts[i], now, db.retention) {",
+    "        if core::in_retention(ts[i], now, db.retention) {"
+  ]
+}
