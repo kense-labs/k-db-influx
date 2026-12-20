@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `48bc8a9fc09385e24254c7fef2f075b04b908582`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `abd11bb5bd1fba51f18737dfe643db8d6875e6fc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为InfluxDB 时序点写入引擎，强制时间戳位于保留策略窗口 [now-retention, now] 内，超窗点整批拒绝并保留请求号。
 - [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 12 个，为假的有 36 个。
 - 输入边界为当前时间 now=10、保留时长 2..4、点时间戳 5..12 共 48 组时序点写入。
-- 契约文件 SHA-256 为 `12b535ad9f2198df60bc675124a6b83c82ccc00894f9f46bb74f3c3a5c41c9e8`。
+- 契约文件 SHA-256 为 `da8a88864e4c431036c28ce492a190632b92e38d0c4c5b6cce8a08f07a769ace`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if !core::in_retention(ts[i], now, db.retention) {` 改为 `        if core::in_retention(ts[i], now, db.retention) {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if !db_influx_core::in_retention(ts[i], now, db.retention) {` 改为 `        if db_influx_core::in_retention(ts[i], now, db.retention) {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

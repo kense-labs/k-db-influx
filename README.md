@@ -1,6 +1,6 @@
 # k-db-influx
 
-K0645 · 时序写入查询 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0645 · 时序写入查询 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 InfluxDB 时序点写入引擎，强制时间戳位于保留策略窗口 [now-retention, now] 内，超窗点整批拒绝并保留请求号。
 
@@ -11,7 +11,7 @@ InfluxDB 时序点写入引擎，强制时间戳位于保留策略窗口 [now-re
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_influx;`：
 
 ```sh
-k add kense-labs/k-db-influx --version "^0.1.0"
+k add kense-labs/k-db-influx --version "^0.1.1"
 k lock
 k audit
 ```
