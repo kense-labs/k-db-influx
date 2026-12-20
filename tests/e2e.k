@@ -12,5 +12,8 @@ fn main() {
     let bad = db_influx::write_points(b, 56, 10, old_ts[..], vs[..], 1);
     assert(!bad.ok && bad.rc == 2 && bad.req_id == 56 && b.points == 2);
     assert(db_influx::influx_diagnostic(bad.rc) == "timestamp outside retention policy window");
+    // edge coverage
+    let inv = db_influx::write_points(b, 0, 10, ts[..], vs[..], 2);
+    assert(!inv.ok && inv.rc == 1 && db_influx::influx_diagnostic(inv.rc) == "invalid request or empty point batch");
     print("E2E OK");
 }
