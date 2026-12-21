@@ -16,13 +16,13 @@ struct WriteReply {
     accepted: i64  = 0,
 }
 
-fn influx_diagnostic(rc: i64) -> const u8[:] {
+inline fn influx_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid request or empty point batch"; }
     return "timestamp outside retention policy window";
 }
 
-fn write_points(db: TsBucket&, req_id: i64, now: i64, ts: const i64[:], vals: const i64[:], count: i64) -> WriteReply {
+inline fn write_points(db: TsBucket&, req_id: i64, now: i64, ts: const i64[:], vals: const i64[:], count: i64) -> WriteReply {
     if req_id <= 0 || count <= 0 || count > ts.len || count > vals.len || db.retention <= 0 {
         return WriteReply { ok: false, rc: 1, req_id: req_id, accepted: 0 };
     }
